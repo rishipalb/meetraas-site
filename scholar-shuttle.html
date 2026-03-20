@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholar Shuttle Services | Meetraas LLC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #152354;
+      --navy-mid:  #1e3575;
+      --teal:      #00a896;
+      --teal-lite: #02c39a;
+      --sky:       #cce8f4;
+      --white:     #ffffff;
+      --off-white: #f7f9fc;
+      --slate:     #4a5568;
+      --text:      #1a202c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(21,35,84,0.97);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo img { height: 46px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal-lite); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-lite) !important; color: var(--white) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, #1a4a80 100%);
+      color: var(--white);
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      padding: 80px 7% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(0,168,150,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,168,150,0.25);
+      border: 1px solid rgba(0,168,150,0.6);
+      color: var(--teal-lite);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.12;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+    .hero h1 span { color: var(--teal-lite); }
+    .hero p {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.82);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--teal-lite); transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.45);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--teal-lite); background: rgba(2,195,154,0.1); }
+
+    /* hero visual card */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 18px;
+      position: relative; z-index: 1;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    .hero-card-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal-lite);
+      margin-bottom: 8px;
+    }
+    .hero-card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-card-desc { font-size: 0.88rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+    .hero-stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ─── STATS STRIP ─── */
+    .stats-strip {
+      background: var(--teal);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      padding: 30px 20px;
+      border-right: 1px solid rgba(255,255,255,0.25);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-desc { font-size: 0.82rem; color: rgba(255,255,255,0.85); margin-top: 4px; font-weight: 500; }
+
+    /* ─── SECTION SHARED ─── */
+    section { padding: 90px 7%; }
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--slate);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 50px;
+    }
+
+    /* ─── PROBLEM SECTION ─── */
+    .problem { background: var(--off-white); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .problem-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 36px 30px;
+      box-shadow: 0 4px 20px rgba(21,35,84,0.07);
+      border-top: 4px solid var(--teal);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .problem-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(21,35,84,0.12); }
+    .problem-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .problem-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .problem-desc { font-size: 0.9rem; color: var(--slate); line-height: 1.6; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how { background: var(--white); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 10px; }
+    .step {
+      position: relative;
+      padding: 0 20px 0 0;
+    }
+    .step-num {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .step h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .step p { font-size: 0.9rem; color: var(--slate); line-height: 1.7; }
+
+    /* ─── SAFETY ─── */
+    .safety {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+    }
+    .safety .section-title { color: var(--white); }
+    .safety .section-sub { color: rgba(255,255,255,0.72); }
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .safety-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 30px;
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .safety-icon {
+      width: 50px; height: 50px;
+      background: rgba(0,168,150,0.25);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .safety-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--white); }
+    .safety-card p { font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* ─── PRICING ─── */
+    .pricing { background: var(--off-white); }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 800px;
+    }
+    .price-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(21,35,84,0.08);
+    }
+    .price-card.featured {
+      background: linear-gradient(145deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card.featured::before {
+      content: 'Recommended';
+      position: absolute; top: 18px; right: -28px;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 38px;
+      transform: rotate(45deg);
+    }
+    .price-card-title { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-bottom: 8px; }
+    .price-card.featured .price-card-title { color: rgba(255,255,255,0.6); }
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .price-amount span { font-size: 1.1rem; font-weight: 400; color: var(--slate); }
+    .price-card.featured .price-amount { color: var(--white); }
+    .price-card.featured .price-amount span { color: rgba(255,255,255,0.6); }
+    .price-features { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .price-features li { font-size: 0.9rem; display: flex; gap: 10px; align-items: flex-start; color: var(--slate); }
+    .price-card.featured .price-features li { color: rgba(255,255,255,0.82); }
+    .check { color: var(--teal); font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .price-card.featured .check { color: var(--teal-lite); }
+    .cross { color: #e53e3e; font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ─── SURVEY BANNER ─── */
+    .survey-banner {
+      background: linear-gradient(120deg, var(--teal) 0%, #028090 100%);
+      padding: 80px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .survey-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .survey-text p { color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 540px; line-height: 1.6; }
+    .btn-survey {
+      background: var(--white);
+      color: var(--teal);
+      padding: 16px 38px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    }
+    .btn-survey:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.65);
+      padding: 60px 7% 30px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 50px;
+    }
+    .footer-brand img { height: 48px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 300px; }
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--teal-lite); }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 0 0 24px; }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--teal-lite); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 60px 6% 50px; }
+      .hero-visual { display: none; }
+      .stats-strip { flex-wrap: wrap; }
+      .stat-item { min-width: 48%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+      .problem-grid, .steps, .safety-grid { grid-template-columns: 1fr; }
+      .pricing-cards { grid-template-columns: 1fr; max-width: 440px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .nav-links { display: none; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * {
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.18s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.32s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-logo">
+    <img src="Meetraas_logo_1.jpg" alt="Mitra LLC Logo" />
+  </div>
+  <div class="nav-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#safety">Safety</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#survey" class="nav-cta">Take Our Survey</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🚐 Now Serving Harrisburg, NC</div>
+    <h1>The school commute<br/><span>your family deserves.</span></h1>
+    <p>Scholar Shuttle Services provides safe, reliable, GPS-tracked daily transportation between Harrisburg-area communities and Lake Norman Charter School — so your workday and your child's school day can finally align.</p>
+    <div class="hero-actions">
+      <a href="#survey" class="btn-primary">Share Your Interest →</a>
+      <a href="#how-it-works" class="btn-outline">See How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-label">Estimated Monthly Rate</div>
+      <div class="hero-card-value">$400<span style="font-size:1.2rem;font-weight:400;color:rgba(255,255,255,0.55)">/mo</span></div>
+      <div class="hero-card-desc">Per child · Round trip · 5 days/week</div>
+    </div>
+    <div class="hero-stats-row">
+      <div class="hero-card">
+        <div class="hero-card-label">vs. Rideshare</div>
+        <div class="hero-card-value" style="font-size:1.8rem">$1,400+</div>
+        <div class="hero-card-desc">avg monthly savings</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Time Saved</div>
+        <div class="hero-card-value" style="font-size:1.8rem">10 hrs</div>
+        <div class="hero-card-desc">per family each week</div>
+      </div>
+    </div>
+    <div class="hero-card" style="background:rgba(0,168,150,0.2);border-color:rgba(2,195,154,0.4)">
+      <div class="hero-card-label" style="color:rgba(255,255,255,0.8)">Route</div>
+      <div style="color:var(--white);font-weight:600;font-size:0.95rem;line-height:1.6">📍 Harrisburg Communities<br/>→ Lake Norman Charter School<br/>&nbsp;&nbsp;&nbsp;Huntersville, NC 28078</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">1 in 3</div>
+    <div class="stat-desc">Students have no bus service from private or charter schools</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">$1,800+</div>
+    <div class="stat-desc">Average monthly cost of using rideshare for school runs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">47%</div>
+    <div class="stat-desc">Of carpool arrangements break down at least once per month</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5 hrs+</div>
+    <div class="stat-desc">Lost weekly by NC working parents managing school pickups</div>
+  </div>
+</div>
+
+<!-- ─── PROBLEM ─── -->
+<section class="problem" id="about">
+  <div class="section-tag">The Gap We're Closing</div>
+  <h2 class="section-title">You chose Harrisburg for the schools.<br/>Nobody warned you about the commute.</h2>
+  <p class="section-sub">Lake Norman Charter School doesn't provide transportation. The district bus doesn't reach your neighborhood. And piecing together rides every single day is costing you time, money, and peace of mind.</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-num">No Bus</div>
+      <div class="problem-title">No District Coverage</div>
+      <p class="problem-desc">Charter schools rarely provide transportation. You're on your own — unless you have a better option.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">$40/day</div>
+      <div class="problem-title">Rideshare Is Unsustainable</div>
+      <p class="problem-desc">Uber and Lyft to school add up fast — and a different stranger every morning is not the peace of mind you want.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">October</div>
+      <div class="problem-title">Carpools Fall Apart</div>
+      <p class="problem-desc">One family's schedule change becomes everyone's emergency. Informal arrangements aren't reliable enough for working households.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how" id="how-it-works">
+  <div class="section-tag">Simple Process</div>
+  <h2 class="section-title">From sign-up to first ride in days, not weeks.</h2>
+  <p class="section-sub">Scholar Shuttle Services is designed to be effortless for families. Once you're enrolled, your child's commute runs itself.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Enroll Your Family</h3>
+      <p>Tell us your address, how many children, and your preferred schedule. We confirm your spot on the nearest route serving your neighborhood.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Track Every Ride</h3>
+      <p>Real-time GPS on every trip. Get a notification when the shuttle arrives at your door and again when your child is dropped at school — and again on the way home.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Relax</h3>
+      <p>Same driver. Same time. Every day. No surge pricing, no cancellations, no surprises. Just your child getting to school safely while you get to work on time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SAFETY ─── -->
+<section class="safety" id="safety">
+  <div class="section-tag" style="color:var(--teal-lite)">Safety First</div>
+  <h2 class="section-title">Safety isn't a feature. It's the whole product.</h2>
+  <p class="section-sub">Every driver, every route, every ride — held to the highest standards so you never have to worry.</p>
+  <div class="safety-grid">
+    <div class="safety-card">
+      <div class="safety-icon">🔍</div>
+      <div>
+        <h3>Background-Checked Drivers</h3>
+        <p>Every driver passes a comprehensive federal and state background check before their very first ride with Scholar Shuttle.</p>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">📍</div>
+      <div>
+        <h3>Live GPS Tracking</h3>
+        <p>Follow your child's shuttle in real time. Know exactly where the vehicle is from the moment it leaves your street.</p>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🔔</div>
+      <div>
+        <h3>Pick-Up & Drop-Off Alerts</h3>
+        <p>Receive an instant notification when your child boards the shuttle and again when they arrive safely at school or home.</p>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🏠</div>
+      <div>
+        <h3>Door-to-Door Option</h3>
+        <p>Choose home-address pickup or a nearby neighborhood stop — whichever works best for your family's routine.</p>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🚐</div>
+      <div>
+        <h3>Consistent Driver & Schedule</h3>
+        <p>The same vetted driver, the same pick-up time, every school day. Consistency builds the trust your family deserves.</p>
+      </div>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">📋</div>
+      <div>
+        <h3>Named Student Tagging</h3>
+        <p>Every pick-up and drop-off is digitally logged by student name. Full accountability from curb to classroom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section class="pricing" id="pricing">
+  <div class="section-tag">Transparent Pricing</div>
+  <h2 class="section-title">Flat rate. No surprises. Ever.</h2>
+  <p class="section-sub">Choose the payment structure that works for your household. Discounts available for siblings and upfront annual enrollment.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <div class="price-card-title">Monthly Plan</div>
+      <div class="price-amount">$400<span>/mo</span></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Pay month-to-month</li>
+        <li><span class="check">✓</span> Round-trip, 5 days/week</li>
+        <li><span class="check">✓</span> GPS tracking included</li>
+        <li><span class="check">✓</span> Pick-up/drop-off alerts</li>
+        <li><span class="check">✓</span> Sibling discount available</li>
+        <li><span class="cross">✕</span> No upfront discount</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-card-title">Annual Plan</div>
+      <div class="price-amount">$370<span>/mo</span></div>
+      <ul class="price-features">
+        <li><span class="check">✓</span> Pay full school year upfront</li>
+        <li><span class="check">✓</span> Round-trip, 5 days/week</li>
+        <li><span class="check">✓</span> GPS tracking included</li>
+        <li><span class="check">✓</span> Pick-up/drop-off alerts</li>
+        <li><span class="check">✓</span> Sibling discount available</li>
+        <li><span class="check">✓</span> ~8% annual savings</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:28px;font-size:0.88rem;color:var(--slate)">* Introductory discount available for early enrollees. Sibling discounts applied at checkout. Pricing subject to finalization based on survey results.</p>
+</section>
+
+<!-- ─── SURVEY BANNER ─── -->
+<div class="survey-banner" id="survey">
+  <div class="survey-text">
+    <h2>Help us build the route that serves your family.</h2>
+    <p>We're finalizing routes, pricing, and launch timing based on community demand. Take our 3-minute survey and be first in line when enrollment opens — plus unlock an early-bird discount.</p>
+  </div>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLScg6PVH4C5uXxHLpAmadOFRuRdCrBo1rfi_O-Or3jRLx8RHyA/viewform?usp=share_link&ouid=101699248515864316750" target="_blank" class="btn-survey">Take the Survey →</a>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="Meetraas_logo_1.jpg" alt="Mitra LLC" />
+      <p>Scholar Shuttle Services is a venture of Meetraas LLC — connecting Harrisburg families with Lake Norman Charter School through safe, reliable, GPS-tracked daily transportation.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Service</h4>
+      <ul>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#safety">Safety Standards</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#survey">Survey</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Route Info</h4>
+      <ul>
+        <li><a href="#">Harrisburg, NC</a></li>
+        <li><a href="#">Lake Norman Charter School</a></li>
+        <li><a href="#">Huntersville, NC 28078</a></li>
+        <li><a href="mailto:info@meetraas.com">info@meetraas.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="footer-bottom">
+    <span>© 2025 Meetraas LLC · Scholar Shuttle Services. All rights reserved.</span>
+    <div style="display:flex;gap:20px">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
